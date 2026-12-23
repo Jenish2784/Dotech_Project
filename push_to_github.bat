@@ -8,7 +8,7 @@ echo ======================================================================
 echo           Push DoTech Mobile Application Software to GitHub
 echo ======================================================================
 echo.
-echo Target Repository: https://github.com/Jenish2784/Project.git
+echo Target Repository: https://github.com/Jenish2784/Dotech_Project.git
 echo Local Branch:      main
 echo.
 echo Please choose how you want to authenticate:
@@ -23,7 +23,7 @@ if "%auth_choice%"=="2" (
     if defined git_token (
         echo.
         echo Pushing to GitHub using Personal Access Token...
-        git push https://%git_token%@github.com/Jenish2784/Project.git main
+        git push https://%git_token%@github.com/Jenish2784/Dotech_Project.git main
     ) else (
         echo [ERROR] No token entered! Aborting.
     )
@@ -37,7 +37,7 @@ if %errorlevel% equ 0 (
     echo.
     echo ======================================================================
     echo [SUCCESS] Project successfully pushed to:
-    echo           https://github.com/Jenish2784/Project
+    echo           https://github.com/Jenish2784/Dotech_Project
     echo ======================================================================
 ) else (
     echo.

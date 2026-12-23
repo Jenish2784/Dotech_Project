@@ -2,7 +2,7 @@
 
 **Project:** DoTech Telehealth & Healthcare Management System  
 **Date:** 27 November 2026  
-**Repository:** [https://github.com/Jenish2784/Project](https://github.com/Jenish2784/Project)  
+**Repository:** [https://github.com/Jenish2784/Dotech_Project](https://github.com/Jenish2784/Dotech_Project)  
 **Academic Submission Email:** `snehbhattksfaculty@gmail.com`  
 
 ---
@@ -168,7 +168,7 @@ Key Features & Recent Accomplishments:
 6. Target SDK Modernization: Both applications upgraded to target Android 14 (API 34).
 
 GitHub Repository Link:
-https://github.com/Jenish2784/Project
+https://github.com/Jenish2784/Dotech_Project
 
 Please find attached our comprehensive Project Report PDF (DOTECH_Group_id_020.pdf) and project documentation for your review.
 
