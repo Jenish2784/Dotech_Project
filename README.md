@@ -1,6 +1,6 @@
 # DoTech - Doctor & Patient Healthcare Appointment System
 
-An integrated mobile healthcare platform consisting of two Android applications designed to streamline doctor appointments, hospital consultations, video calls, and administrative management.
+An integrated mobile healthcare platform consisting of two Android applications designed to streamline doctor appointments, hospital consultations, video calls, PDF prescriptions, and administrative management.
 
 ---
 
@@ -12,7 +12,8 @@ An integrated mobile healthcare platform consisting of two Android applications 
   - Doctor and hospital search and filtering by specialty and category.
   - Interactive appointment booking with dynamic date and time slot selection.
   - In-app messaging and real-time chat with doctors.
-  - Telemedicine video consultations powered by VideoSDK.
+  - Telemedicine video consultations powered by WebRTC.
+  - Native A4 PDF medical prescription downloads and in-app payment receipts.
   - Patient health history, past appointment records, and doctor ratings/reviews.
 
 ### 2. **DoTech - Doctor & Admin Portal** (`DoctorAppUi`)
@@ -20,17 +21,18 @@ An integrated mobile healthcare platform consisting of two Android applications 
 - **Key Features**:
   - **Doctor Role**: View upcoming consultations, accept/complete appointments, prescribe medication, and video chat with patients.
   - **Hospital Role**: Manage department doctors, schedule availability, and monitor hospital appointments.
-  - **Super Admin Role**: Verify and approve doctor/hospital registrations, review degree certificates, manage users, and audit platform activity.
+  - **Super Admin Role**: Verify and approve doctor/hospital registrations, inspect full-resolution degree certificates, manage users, and audit platform activity.
 
 ---
 
 ## 🛠️ Technology Stack
 
-- **Platform**: Android (Native Java, Minimum SDK: 24, Target SDK: 34)
+- **Platform**: Android (Native Java, Minimum SDK: 21, Target SDK: 34)
 - **Database**: Google Firebase Realtime Database (`dotech-7a869-default-rtdb`)
 - **Authentication**: Firebase Authentication (Email & Password)
 - **Cloud Storage**: Firebase Cloud Storage for profile photos and degree verification
-- **Video Calling**: VideoSDK WebRTC
+- **Payments**: Razorpay Checkout Integration
+- **Video Calling**: WebRTC
 - **Build System**: Gradle 8.2+ / AGP 8.2+
 
 ---
@@ -38,19 +40,19 @@ An integrated mobile healthcare platform consisting of two Android applications 
 ## 📁 Repository Structure
 
 ```
-├── DoTechUser/                          # Patient Application Android Source Code
-│   ├── app/src/main/java/              # Java source files
-│   └── app/src/main/res/               # Layouts, XML drawables, strings
-├── DoctorAppUi/                         # Doctor & Admin Android Source Code
-│   └── DoctorAppUi/app/src/main/       # Java source and resources
-├── DoTech_Doctor_Admin_App.apk         # Pre-built APK for Doctor & Admin
-├── DoTech_Patient_App.apk              # Pre-built APK for Patient
-├── HOW_TO_RUN.md                       # Comprehensive guide to compile and run
-├── PROJECT_DETAILS.md                  # Architecture, schema, and API documentation
-├── build_all.bat                       # Automated one-click build script
-├── run_patient_app.bat                 # One-click patient app launcher
-├── run_doctor_app.bat                  # One-click doctor app launcher
-└── dotech-23012-default-rtdb-export.json # Seed database export backup
+Dotech_Project/
+├── DoTechUser/                      # Patient Application Android Source Code
+│   ├── app/src/main/java/           # Java source files
+│   └── app/src/main/res/            # Layouts, XML drawables, strings
+├── DoctorAppUi/                     # Doctor, Hospital & Admin Android Source Code
+│   └── DoctorAppUi/app/src/main/    # Java source and resources
+├── DoTech_Doctor_Admin_App.apk      # Pre-built APK for Doctor & Admin
+├── DoTech_Patient_App.apk           # Pre-built APK for Patient
+├── DOTECH_Group_id_020.pdf          # Official Project Report (Group ID: 020)
+├── build_all.bat                    # Automated one-click build script
+├── HOW_TO_RUN.md                    # Guide to compile, install, and run
+├── PROJECT_DETAILS.md               # Architecture, modules, and specifications
+└── README.md                        # Project overview and quick start
 ```
 
 ---
@@ -64,7 +66,7 @@ An integrated mobile healthcare platform consisting of two Android applications 
 
 ### Build using Terminal
 ```cmd
-# Build both APKs simultaneously
+# Build both APKs
 build_all.bat
 ```
 
@@ -90,7 +92,10 @@ adb install -r DoTech_Doctor_Admin_App.apk
 
 ---
 
-## 👨‍💻 Author
-- **Jenish Pokiya** - [GitHub Profile](https://github.com/Jenish2784)
-- M.Sc. (Information Technology) - Semester 9
-
+## 👥 Project Team (Group ID: 020)
+- **Institution**: K.S. School of Business Management & Information Technology, Gujarat University
+- **Course**: M.Sc. (CA & IT) — Semester 9 (Mobile Application Software)
+- **Created By**:
+  - **5006** — Devansh Chauhan
+  - **5069** — Disha Parsaniya
+  - **5035** — Jenish Pokiya ([GitHub](https://github.com/Jenish2784))

@@ -2,19 +2,17 @@
 
 ## 1. Project Overview
 
-**DOTECH** is a full-featured telehealth mobile application ecosystem developed for Android. It bridges the gap between healthcare seekers (patients) and healthcare providers (independent doctors and multi-department hospitals), enabling virtual medical consultations, appointment scheduling, real-time messaging, video calls, and digital payments.
+**DOTECH** is a full-featured telehealth mobile application ecosystem developed for Android. It bridges the gap between healthcare seekers (patients) and healthcare providers (independent doctors and multi-department hospitals), enabling virtual medical consultations, appointment scheduling, real-time messaging, video calls, PDF prescriptions, and digital payments.
 
 ### Academic Context
-- **Institution**: Apollo Institute of Engineering and Technology / Gujarat Technological University (GTU)
-- **Subject**: Mobile Application Software / Project-1
+- **Institution**: K.S. School of Business Management and Information Technology, Gujarat University
+- **Course**: Five Years' Full-Time M.Sc. (CA & IT) Integrated Degree Course — Semester 9
+- **Subject**: Mobile Application Software
+- **Group ID**: 020
 - **Project Members**:
-  - Jenish Chovatiya (Enrollment: 204550307002)
-  - Kelvin Bodar (Enrollment: 204550307008)
-  - Chintan Patel (Enrollment: 204550307009)
-  - Jevin Thakar (Enrollment: 204550307020)
-  - Meet Panchal (Enrollment: 204550307043)
-- **Internal Guide**: Prof. Richa Bhadauria
-- **HOD**: Mr. Prashant Patel
+  - **5006** — Devansh Chauhan
+  - **5069** — Disha Parsaniya
+  - **5035** — Jenish Pokiya
 
 ---
 
@@ -23,27 +21,27 @@
 The system is split into two native Android applications sharing a unified Firebase cloud backend:
 
 ```
-Mobile Application Software/
-├── DoTechUser/                  # [Active] Patient / User Application
+Dotech_Project/
+├── DoTechUser/                  # Patient / User Application
 │   ├── app/                     # Package: com.example.dotechuser
 │   ├── gradle/
 │   ├── build.gradle
-│   └── local.properties
+│   └── settings.gradle
 │
 ├── DoctorAppUi/
-│   └── DoctorAppUi/             # [Active] Doctor, Hospital & System Admin Application
+│   └── DoctorAppUi/             # Doctor, Hospital & System Admin Application
 │       ├── app/                 # Package: com.example.doctorappui
 │       ├── gradle/
 │       ├── build.gradle
-│       └── local.properties
+│       └── settings.gradle
 │
-├── DoTechUserProject/           # [Archive] Earlier milestone of Patient app (SDK 32)
-├── DoTech_1.0/                  # [Archive] Earlier milestone of Doctor app
-├── Zip folder/                  # Backup archives (.zip)
-├── run_dotech.bat               # Interactive CLI launcher & build script
-├── run_dotech.ps1               # PowerShell launcher & build script
-├── setup_environment.bat        # Automated environment configuration script
-└── PROJECT_DETAILS.md           # This comprehensive guide
+├── DoTech_Patient_App.apk       # Compiled Patient APK
+├── DoTech_Doctor_Admin_App.apk  # Compiled Doctor & Admin APK
+├── DOTECH_Group_id_020.pdf      # Official Project Report (Group ID: 020)
+├── build_all.bat                # One-click build script for both APKs
+├── HOW_TO_RUN.md                # Installation & usage guide
+├── PROJECT_DETAILS.md           # This comprehensive guide
+└── README.md                    # Repository overview
 ```
 
 ---
@@ -54,25 +52,24 @@ Mobile Application Software/
 - **Authentication**: Sign up, sign in, email verification, password reset.
 - **Home Dashboard (`HomeFragment`)**:
   - Medical categories / specialties carousel (Cardiology, Dermatology, Orthopedics, Pediatrics, etc.).
-  - Top rated doctors and registered hospital lists.
+  - Top-rated doctors and registered hospital lists.
   - Recent consultation shortcuts.
 - **Doctor & Hospital Discovery (`DoctorFragment`, `HospitalFragment`)**:
-  - Search by city, state, and specialty.
-  - Detailed doctor profiles: qualifications, experience, consultation fees (voice/video/chat), hospital affiliation, patient reviews and ratings.
+  - Search by specialty, doctor name, and hospital.
+  - Detailed doctor profiles: qualifications, consultation fees (message/video), hospital affiliation, patient reviews and ratings.
 - **Appointment Booking & Slot Picker (`AppointmentTimeandDateActivity`)**:
   - Interactive calendar week view (`CalendarAdapter`).
-  - Dynamic time slot selection (`TimeSlote` & `SloteAdapter`).
-  - Health problem description and report/prescription image upload to Firebase Storage.
+  - Dynamic time slot selection (`TimeSlote` & `SloteAdapter`) with visual Available / Selected / Booked indicators.
+  - Health problem description and symptom image upload to Firebase Storage.
 - **Payment Gateway Integration (`PaymentActivity`)**:
   - **Razorpay** checkout integration (`com.razorpay:checkout:1.6.36`).
-  - Secure transaction processing with test key `rzp_test_mpXNBLeM9ZOuLN`.
-  - Automatic appointment confirmation and receipt generation upon payment success.
+  - Automatic appointment confirmation, in-app receipt generation, and Gmail share (`EmailSendActivity`).
 - **Live Video Consultation (`MeetingActivity`)**:
-  - Powered by **VideoSDK WebRTC** (`live.videosdk:rtc-android-sdk`).
-  - Room token & meeting ID exchange for encrypted doctor-patient video consultations.
-  - Mic/camera toggling and multi-participant stream management.
+  - Hardware-accelerated WebRTC video consultations via synchronized room links.
 - **Real-Time In-App Chat (`ChatActivity`)**:
   - Instant text communication with the consulting physician.
+- **PDF Prescriptions (`PrescriptionPdfHelper`)**:
+  - Native Android A4 PDF medical prescription generation via `FileProvider`.
 - **Post-Consultation Review (`DoctorRatingActivity`)**:
   - Star rating and textual feedback stored in Firebase.
 
@@ -93,7 +90,7 @@ A role-based application that dynamically launches into specific interfaces base
   - Access patient symptoms, uploaded medical records, and previous consultation history.
 - **Teleconsultation (`MeetingActivity`, `ChatActivity`)**:
   - Launch or join video consultations with patients.
-  - Messaging and medical advice delivery.
+  - Messaging and medical advice/prescription delivery.
 - **Earnings & Bank Management (`BankAccountActivity`)**:
   - View consultation earnings and registered banking credentials.
 
@@ -109,7 +106,7 @@ A role-based application that dynamically launches into specific interfaces base
   - Real-time KPI counter widgets (Pending Approvals, Registered Doctors, Registered Hospitals, Total Users).
   - Platform emergency shutdown / maintenance mode switch.
 - **Doctor & Hospital Approval Engine (`NewRequestActivity`, `DoctorDataActivity`)**:
-  - Review submitted medical licenses and certificates.
+  - Inspect full-resolution medical degree certificates before approval.
   - One-click actions: Approve (`status = "1"`), Reject (`status = "reject"`), or Block (`status = "block"`).
 - **Specialty Category Management (`AddCategory`)**: Add, update, or remove medical specialties with category icons.
 - **User & Payment Oversight (`RegisteredUserActivity`, `AdminPaymentActivity`)**: View total transactions, user queries (`AdminContactUsActivity`), and ratings (`RatingActivity`).
@@ -118,18 +115,19 @@ A role-based application that dynamically launches into specific interfaces base
 
 ## 4. Backend & Cloud Integration
 
-- **Firebase Realtime Database**: `https://dotech-23012-default-rtdb.firebaseio.com`
+- **Firebase Realtime Database**: `https://dotech-7a869-default-rtdb.firebaseio.com` (Project: `dotech-7a869`)
   - Core database nodes:
     - `/doctor and hospital`: Physician and facility records, credentials, status flags (`0` pending, `1` approved, `reject`, `block`).
-    - `/users`: Registered patient profiles, contact info, personal health stats.
+    - `/Users`: Registered patient profiles, contact info, personal health stats.
     - `/category`: Medical specializations.
-    - `/appointment`: Booking records, dates, time slots.
-    - `/consultation`: Transaction records, symptoms, medical notes.
+    - `/Appointment`: Hospital booking records, dates, time slots.
+    - `/Consultation`: Doctor consultation records, symptoms, medical notes, meet links.
+    - `/timeSlot`: Date-wise doctor availability slots.
     - `/rating`: Ratings and written feedback.
     - `/contact_us`: Inquiries and customer support messages.
 - **Firebase Authentication**: Email and password authentication with role verification.
-- **Firebase Cloud Storage**: `dotech-23012.appspot.com` (Medical certificates, profile pictures, patient report uploads).
-- **VideoSDK RTC**: Real-time interactive audio/video calling.
+- **Firebase Cloud Storage**: `dotech-7a869.firebasestorage.app` (Medical certificates, profile pictures, patient report uploads).
+- **WebRTC**: Real-time interactive audio/video calling.
 - **Razorpay**: In-app checkout for consultation fees.
 
 ---
@@ -139,39 +137,29 @@ A role-based application that dynamically launches into specific interfaces base
 | Component | Doctor App (`DoctorAppUi`) | Patient App (`DoTechUser`) |
 |---|---|---|
 | **Namespace / App ID** | `com.example.doctorappui` | `com.example.dotechuser` |
-| **Compile SDK** | 32 (Android 12L) | 34 (Android 14) |
-| **Target SDK** | 32 | 34 |
+| **Compile SDK** | 34 (Android 14) | 34 (Android 14) |
+| **Target SDK** | 34 | 34 |
 | **Min SDK** | 21 (Android 5.0 Lollipop) | 21 (Android 5.0 Lollipop) |
 | **Android Gradle Plugin** | 8.2.1 | 8.3.1 |
 | **Gradle Wrapper** | 8.2 | 8.4 |
-| **Required Java Version** | **JDK 17 or JDK 21** (`C:\Program Files\Java\jdk-21`) | **JDK 17 or JDK 21** |
+| **Required Java Version** | **JDK 17 or JDK 21** | **JDK 17 or JDK 21** |
 | **View Binding** | Enabled | Enabled |
 
 ---
 
 ## 6. How to Run the Applications
 
-### Method 1: Using the Automated Run Script (Recommended)
-Double-click `run_dotech.bat` in the project root or run from PowerShell:
-```powershell
-.\run_dotech.bat
+### Method 1: Using the Automated Build Script
+Run `build_all.bat` in the project root:
+```cmd
+build_all.bat
 ```
-The script will present an interactive menu:
-1. **Build Patient App APK (`DoTechUser`)**
-2. **Build Doctor & Admin App APK (`DoctorAppUi`)**
-3. **Build Both Apps**
-4. **Install & Launch Patient App on Connected Device / Emulator**
-5. **Install & Launch Doctor App on Connected Device / Emulator**
-6. **Verify Environment & Repair `local.properties`**
-7. **Clean Build Caches**
+This compiles both APKs and copies them to `DoTech_Patient_App.apk` and `DoTech_Doctor_Admin_App.apk`.
 
 ### Method 2: Opening in Android Studio
 1. Launch **Android Studio**.
 2. Select **Open** and choose either:
-   - `T:\JENISH\Msc.it\SEMESTER-9\Mobile Application Software\DoTechUser` (for Patient app)
-   - `T:\JENISH\Msc.it\SEMESTER-9\Mobile Application Software\DoctorAppUi\DoctorAppUi` (for Doctor app)
-3. In Android Studio settings:
-   - Go to **File > Settings > Build, Execution, Deployment > Build Tools > Gradle**.
-   - Ensure **Gradle JDK** is set to **JDK 17 or JDK 21** (`C:\Program Files\Java\jdk-21`).
-4. Wait for Gradle Sync to complete.
-5. Click **Run ('app')** with your preferred Android emulator or USB-connected device.
+   - `DoTechUser` (for Patient app)
+   - `DoctorAppUi/DoctorAppUi` (for Doctor & Admin app)
+3. Ensure **Gradle JDK** is set to **JDK 17 or JDK 21**.
+4. Wait for Gradle Sync to complete and click **Run ('app')**.
